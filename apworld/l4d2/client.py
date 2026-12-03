@@ -159,7 +159,10 @@ class L4D2Context(CommonContext):
             tmp = os.path.join(self.bridge_dir, "in.tmp")
             with open(tmp, "w", encoding="utf-8", newline="\n") as f:
                 f.write(content)
-            os.replace(tmp, os.path.join(self.bridge_dir, "in.txt"))  # atomic, game never reads half a file
+            try:
+                os.replace(tmp, os.path.join(self.bridge_dir, "in.txt"))  # atomic, game never reads half a file
+            except PermissionError:
+                return  # game is reading in.txt right now; last_written unchanged, so the next poll retries
             self.last_written = content
 
     def make_gui(self):
