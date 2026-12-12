@@ -237,8 +237,11 @@ Prefer the standard client? Open the Archipelago Launcher → **Left 4 Dead 2 Cl
 <summary><b>Co-op setup</b></summary>
 
 1. The host installs, connects in the launcher and starts the game.
-2. Friends join the host's game normally (Steam invite or the lobby). They don't need the mod's client.
-3. Supplies go to every survivor. Traps and Death Link hit the whole team.
+2. The host makes the lobby: **Play Campaign → Play With Friends → Create Lobby**, then set **Server Type** to **Local Server** (not *Best Available Dedicated*).
+   The mod only runs on the host's PC. On a Valve dedicated server nothing counts.
+3. Friends join the host's lobby (Steam invite or *Join a friend*). They don't need the mod, the client or a slot.
+   Everything they do (pickups, kills, revives) counts for the shared slot.
+4. Supplies go to every survivor. Traps and Death Link hit the whole team.
 </details>
 
 ---

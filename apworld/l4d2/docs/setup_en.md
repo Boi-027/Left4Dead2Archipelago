@@ -23,4 +23,11 @@ Manual install: copy those two files yourself, then set `l4d2_options: game_fold
    If it's locked, the mod moves you to one you have.
 3. Chat shows `[AP] Connected to the Archipelago client.` when the bridge is working.
 
-In co-op, only the host runs the client. Friends join the host's game normally.
+### Playing with friends
+
+The whole team shares one slot, and only the host runs the client.
+
+1. The host connects, then makes a lobby: **Play Campaign → Play With Friends → Create Lobby** with **Server Type: Local Server**.
+   The mod runs only on the host's PC, so a Valve dedicated server won't work.
+2. Friends join the host's lobby. They don't need the mod or the client.
+3. Every player's pickups, kills and revives count, supplies go to every survivor, and traps hit the whole team.
