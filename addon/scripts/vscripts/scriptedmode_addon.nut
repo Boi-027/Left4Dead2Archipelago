@@ -203,6 +203,7 @@ printl("[AP] Archipelago add-on loaded");
 	if (Time() - ::AP.beatTime > ::AP_LIVE_SECONDS) {
 		if (::AP.connected) ::AP_Say("Lost the Archipelago client. Items are paused until it's back.");
 		::AP.connected = false;
+		::AP_greeted = false;
 		return;
 	}
 
@@ -211,8 +212,12 @@ printl("[AP] Archipelago add-on loaded");
 		::AP.counts = {}; ::AP.picks = {};
 		::AP_Save();
 	}
-	if (!::AP.connected) ::AP_Say("Connected to the Archipelago client.");
 	::AP.connected = true;
+	// Greet once players are in game, not during loading, and again whenever a real player joins
+	if (!::AP_greeted && ::AP_Survivors().len() > 0) {
+		::AP_Say("Connected to the Archipelago client.");
+		::AP_greeted = true;
+	}
 	::AP.unlocked = unlocked;
 
 	// "Sent X to Y (location)" lines: show each once, in order, even across map changes
@@ -266,6 +271,11 @@ printl("[AP] Archipelago add-on loaded");
 	ent.ValidateScriptScope();
 	ent.GetScriptScope().Think <- function() { ::AP_Poll(); return 1.0; };
 	AddThinkToEnt(ent, "Think");
+}
+
+::AP_greeted <- false;
+function OnGameEvent_player_first_spawn(params) {
+	if (!("isbot" in params) || !params.isbot) ::AP_greeted = false;
 }
 
 function OnGameplayStart() { ::AP_Start(); }
